@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>木地板報價後台管理模式</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <style>
+      :root {
+        --ink: #213141;
+        --paper: rgba(255, 252, 247, 0.96);
+        --line: rgba(88, 73, 56, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 32%),
+          radial-gradient(circle at top right, rgba(180, 144, 93, 0.14) 0%, rgba(180, 144, 93, 0) 24%),
+          linear-gradient(180deg, #f4eee5 0%, #ece4d8 52%, #f5efe7 100%);
+      }
+
+      .admin-banner {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: linear-gradient(90deg, #7a1515, #9e2b2b);
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .shell {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 14px 56px;
+      }
+
+      .hero {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+        overflow: hidden;
+        color: #fff;
+        background:
+          linear-gradient(148deg, rgba(18, 28, 39, 0.98), rgba(34, 48, 63, 0.95) 52%, rgba(24, 34, 46, 0.98)),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0));
+        box-shadow: 0 24px 52px rgba(24, 31, 40, 0.24);
+      }
+
+      .hero-title {
+        margin: 0;
+        font-family: "Georgia", "Times New Roman", serif;
+        letter-spacing: 0.03em;
+        font-size: clamp(1.8rem, 3.6vw, 3rem);
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .chip {
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 7px 13px;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.94);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .chip.alert {
+        border-color: rgba(255, 209, 110, 0.58);
+        color: #ffe5ad;
+      }
+
+      .panel {
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        box-shadow: 0 18px 36px rgba(56, 46, 34, 0.08);
+      }
+
+      .brand-section {
+        border-radius: 20px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.76);
+        padding: 16px;
+      }
+
+      .brand-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .brand-pill {
+        border-radius: 999px;
+        padding: 8px 14px;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      .brand-section.balterio .brand-pill {
+        background: linear-gradient(130deg, #2d5f9b, #1e3f66);
+      }
+
+      .brand-section.egger .brand-pill {
+        background: linear-gradient(130deg, #bc4c43, #922722);
+      }
+
+      .brand-section.noda .brand-pill,
+      .brand-section.rhoda .brand-pill {
+        background: linear-gradient(130deg, #2f7f53, #1f5638);
+      }
+
+      .brand-section.mfb .brand-pill,
+      .brand-section.iwf .brand-pill {
+        background: linear-gradient(130deg, #9a7851, #6b4d2e);
+      }
+
+      .product-card {
+        border-radius: 16px;
+        border: 1px solid rgba(88, 73, 56, 0.12);
+        background: #fff;
+        padding: 14px;
+        height: 100%;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 0.78rem;
+        color: #5e6972;
+        margin-bottom: 4px;
+      }
+
+      .compact-input,
+      .compact-textarea,
+      .compact-select {
+        width: 100%;
+        border: 1px solid #d8dde3;
+        border-radius: 10px;
+        padding: 8px 10px;
+        background: #f8fafc;
+      }
+
+      .compact-textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+
+      .readonly .compact-input,
+      .readonly .compact-textarea,
+      .readonly .compact-select {
+        border-color: transparent;
+        background: #f5f6f8;
+      }
+
+      .readonly .compact-input:focus,
+      .readonly .compact-textarea:focus,
+      .readonly .compact-select:focus {
+        box-shadow: none;
+        outline: none;
+      }
+
+      .series-filter-wrap {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .series-filter-label {
+        color: #475569;
+        font-size: 0.85rem;
+        font-weight: 600;
+        flex: 0 0 auto;
+      }
+
+      .series-filter-select {
+        max-width: 420px;
+      }
+
+      .series-hidden {
+        display: none !important;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .save-pill {
+        border-radius: 999px;
+      }
+
+      .hint {
+        color: #64748b;
+        font-size: 0.86rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-banner py-2">
+      <div class="shell py-0">後台管理模式 · 編輯後請按「儲存並同步」</div>
+    </div>
+
+    <main class="shell">
+      <header class="hero p-4 p-lg-5 mb-3">
+        <div class="row g-4 align-items-end">
+          <div class="col-lg-8">
+            <p class="eyebrow">Imported Interior Materials / Admin Console</p>
+            <h1 class="hero-title">木地板型錄報價後台</h1>
+            <p class="mt-3 mb-0 text-white-50">
+              Balterio 與 EGGER 已支援系列下拉快速篩選，選擇系列後會連動顯示對應品名、價格與規格資料。
+            </p>
+          </div>
+          <div class="col-lg-4">
+            <div class="chip-row justify-content-lg-end">
+              <span class="chip">預設帳號：brian0115</span>
+              <span class="chip">預設密碼：0714</span>
+              <span class="chip alert" id="modeBadge">尚未登入</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="panel p-3 p-lg-4 mb-3" id="loginPanel">
+        <div class="row g-3">
+          <div class="col-12 col-lg-4">
+            <label class="field-label" for="account">帳號</label>
+            <input id="account" class="compact-input" value="brian0115" />
+          </div>
+          <div class="col-12 col-lg-4">
+            <label class="field-label" for="password">密碼</label>
+            <input id="password" type="password" class="compact-input" value="0714" />
+          </div>
+          <div class="col-12 col-lg-4 d-flex align-items-end">
+            <button id="loginBtn" class="btn btn-primary w-100">登入後台</button>
+          </div>
+          <div class="col-12">
+            <div class="hint" id="loginMsg">請先登入以啟用管理模式與儲存功能。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel p-3 p-lg-4 mb-3 d-none" id="toolbarPanel">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <div class="fw-semibold" id="sessionText">已登入</div>
+            <div class="hint" id="syncText">尚未載入資料</div>
+          </div>
+          <div class="toolbar">
+            <button id="refreshBtn" class="btn btn-outline-secondary save-pill">重新載入</button>
+            <button id="toggleEditBtn" class="btn btn-outline-dark save-pill">切換管理模式</button>
+            <button id="saveBtn" class="btn btn-warning save-pill">儲存並同步</button>
+            <button id="logoutBtn" class="btn btn-outline-danger save-pill">登出</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel p-3 p-lg-4 mb-3 d-none" id="passwordPanel">
+        <div class="row g-3">
+          <div class="col-12"><h2 class="h6 mb-0">更改密碼</h2></div>
+          <div class="col-12 col-lg-6">
+            <label class="field-label" for="currentPassword">目前密碼</label>
+            <input id="currentPassword" type="password" class="compact-input" />
+          </div>
+          <div class="col-12 col-lg-6">
+            <label class="field-label" for="newPassword">新密碼</label>
+            <input id="newPassword" type="password" class="compact-input" />
+          </div>
+          <div class="col-12">
+            <button id="changePasswordBtn" class="btn btn-outline-primary">更新密碼</button>
+            <span class="hint ms-2" id="pwdMsg"></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalogRoot" class="d-grid gap-3"></section>
+    </main>
+
+    <script src="/admin/admin.js" defer></script>
+  </body>
+</html>
